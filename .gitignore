@@ -1,0 +1,115 @@
+# ============================================================
+# DINI M3AK — .gitignore
+# ============================================================
+
+# ---- Secrets & configuration locale (NE JAMAIS VERSIONNER) ----
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+config.local.php
+backend/config/*.local.php
+
+# ---- Dépendances ----
+node_modules/
+frontend/node_modules/
+vendor/
+backend/vendor/
+
+# ---- Builds & sorties générées ----
+dist/
+build/
+frontend/dist/
+frontend/build/
+coverage/
+.nyc_output/
+.vite/
+.cache/
+.parcel-cache/
+*.tsbuildinfo
+
+# ---- Journaux ----
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- Backend : fichiers générés à l'exécution ----
+# mail.log contient des liens de vérification / réinitialisation (jetons)
+# et des adresses e-mail : ne jamais le publier.
+backend/storage/*
+!backend/storage/.gitkeep
+
+# Fichiers téléversés par les utilisateurs (photos de profil, véhicules, logos).
+# On garde uniquement le .htaccess de sécurité et la structure des dossiers.
+backend/public/uploads/*
+!backend/public/uploads/.htaccess
+!backend/public/uploads/avatars/
+!backend/public/uploads/institutions/
+!backend/public/uploads/vehicles/
+backend/public/uploads/avatars/*
+backend/public/uploads/institutions/*
+backend/public/uploads/vehicles/*
+!backend/public/uploads/avatars/.gitkeep
+!backend/public/uploads/institutions/.gitkeep
+!backend/public/uploads/vehicles/.gitkeep
+
+# Fichier vide créé par erreur à la racine de backend/ (sans contenu)
+/backend/php
+
+# ---- Base de données : sauvegardes, dumps et anciennes copies ----
+# Le fichier de référence est database/dini_m3ak.sql.
+database/dini_m3ak1.sql
+database/dini_m3ak_corrected.sql
+database/backup*.sql
+database/*_backup*.sql
+database/*.dump
+*.sqlite
+*.sqlite3
+*.db
+
+# ---- Sauvegardes & fichiers temporaires ----
+*.bak
+*.backup
+*.old
+*.orig
+*.rej
+*.swp
+*.swo
+*~
+*.tmp
+*.temp
+tmp/
+temp/
+*.zip
+*.rar
+*.7z
+*.tar
+*.tar.gz
+
+# ---- Système d'exploitation ----
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ---- IDE / éditeurs ----
+.idea/
+.vscode/
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+.history/
+.phpunit.result.cache
+
+# ---- XAMPP / environnement local ----
+xampp/
